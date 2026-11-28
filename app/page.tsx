@@ -1,3 +1,5 @@
+import { QuestDialog } from "@/components/QuestDialog";
+import { QuestStartScreen } from "@/components/QuestStartScreen";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -56,6 +58,8 @@ const Home = () => {
         <SiteFooter />
       </div>
       <ScrollReveal />
+      <QuestStartScreen />
+      <QuestDialog />
     </>
   );
 };

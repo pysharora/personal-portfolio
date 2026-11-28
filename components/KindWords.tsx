@@ -7,7 +7,12 @@ const KindWords = () => {
     <section className="poster-band" id="words" aria-labelledby="words-title">
       <div className="poster-wrap">
         <h2 className="poster-display poster-heading reveal" id="words-title">
-          Kind <mark>words.</mark>
+          <span data-only="normal">
+            Kind <mark>words.</mark>
+          </span>
+          <span data-only="secret">
+            Party <mark>reviews.</mark>
+          </span>
         </h2>
 
         <QuoteCarousel quotes={testimonials} />

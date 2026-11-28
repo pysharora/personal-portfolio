@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter_Tight } from "next/font/google";
+import { Anton, Inter_Tight, Press_Start_2P } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { DEV_SITE_URL, getSiteUrl } from "@/lib/site-url";
 import { modeInitScript, siteInertScript } from "@/lib/mode-init-scripts";
@@ -23,6 +23,15 @@ const body = Inter_Tight({
   display: "swap",
   variable: "--font-body",
   fallback: ["system-ui", "sans-serif"],
+});
+
+/** Only used inside the hidden quest theme. */
+const pixel = Press_Start_2P({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-press-start",
+  fallback: ["monospace"],
 });
 
 const title = "Piyush Arora – Full-stack product engineer";
@@ -85,7 +94,10 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
   return (
-    <html lang="en" className={`${poster.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      className={`${poster.variable} ${body.variable} ${pixel.variable}`}
+    >
       {/* The inline script below adds classes to <body> before paint. */}
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: modeInitScript }} />

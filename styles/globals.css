@@ -1,6 +1,6 @@
 /*
  * Big-type poster. One idea per band, giant Anton headlines, and a two-sided
- * theme that flips between Engineer and PM. A hidden newsprint theme sits
+ * theme that flips between Engineer and PM. A hidden 8-bit quest theme sits
  * behind three taps on the wordmark.
  */
 
@@ -51,16 +51,20 @@ body.pm {
 }
 
 body.print {
-  /* Hidden theme: newsprint black on white. */
-  --bg: #fbfaf7;
-  --ink: #111111;
-  --acc: #111111;
-  --soft: rgba(17, 17, 17, 0.7);
-  --line: rgba(17, 17, 17, 0.2);
+  /* Hidden theme: original 8-bit quest. Earned by tapping the wordmark
+     three times. */
+  --bg: #f7efd8;
+  --ink: #1d1b3a;
+  --acc: #e8483b;
+  --soft: rgba(29, 27, 58, 0.78);
+  --line: rgba(29, 27, 58, 0.25);
+  --font-pixel: var(--font-press-start), monospace;
 
   color-scheme: light;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-  background-size: 5px 5px;
+  background-image:
+    linear-gradient(rgba(29, 27, 58, 0.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(29, 27, 58, 0.05) 2px, transparent 2px);
+  background-size: 16px 16px;
 }
 
 a {
@@ -72,10 +76,113 @@ a {
   outline-offset: 3px;
 }
 
-/* Content that belongs to one side of the switch only. */
+/* Content that belongs to one side of the engineer/PM switch only. */
 body.pm [data-only="eng"],
 body:not(.pm) [data-only="pm"] {
   display: none;
+}
+
+/* The quest theme swaps in a few of its own lines over the normal copy;
+   eng/pm content is untouched and keeps showing as usual. */
+body.print [data-only="normal"] {
+  display: none;
+}
+
+body:not(.print) [data-only="secret"] {
+  display: none;
+}
+
+/* Quest theme: chunky axis-aligned "pixel art" borders, built from stacked
+   box-shadows instead of border-radius or diagonal shadows. */
+body.print .quote-card,
+body.print .work-card,
+body.print .poster-btn,
+body.print .xp-plus,
+body.print .mode-switch,
+body.print .photo {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink);
+}
+
+body.print .mode-switch-pill,
+body.print .mode-switch button {
+  border-radius: 0;
+}
+
+body.print .photo {
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink),
+    10px 10px 0 var(--acc);
+}
+
+/* Quest theme: the display font swaps to a pixel face, so every place it
+   appears needs its own smaller size to fit the wider glyph metrics. */
+body.print .poster-display,
+body.print .poster-name,
+body.print .hero-stats b,
+body.print .work-art span,
+body.print .work-text h3,
+body.print .xp-role,
+body.print .xp-year,
+body.print .photo figcaption {
+  font-family: var(--font-pixel);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* `.contact-title` is its own class rather than `.poster-heading`, but it's
+   still one of the section headings the quest theme shrinks and re-fonts. */
+body.print .contact-title {
+  font-size: clamp(22px, 4.2vw, 56px);
+}
+
+body.print .hero-headline {
+  font-size: clamp(26px, 6vw, 88px);
+  line-height: 1.2;
+}
+
+body.print .hero-line {
+  margin-bottom: 0.15em;
+}
+
+body.print .poster-heading {
+  font-size: clamp(22px, 4.2vw, 56px);
+}
+
+body.print .poster-name {
+  font-size: 14px;
+}
+
+body.print .hero-stats b {
+  font-size: clamp(18px, 2.4vw, 30px);
+}
+
+body.print .work-art span {
+  font-size: clamp(26px, 3.4vw, 44px);
+}
+
+body.print .work-text h3 {
+  font-size: 16px;
+}
+
+body.print .xp-role {
+  font-size: clamp(14px, 1.8vw, 22px);
+}
+
+body.print .xp-year {
+  font-size: 12px;
+}
+
+body.print .photo figcaption {
+  font-size: 12px;
 }
 
 .skip-link {
@@ -122,8 +229,13 @@ main:focus {
 /* The gate's own elements are all `position: fixed`, so they never move —
    but without this, the real (inert, covered) page underneath could still
    be scrolled by wheel/trackpad while hidden, landing wherever that was
-   once the gate closes. Reference: body{overflow:hidden}. */
+   once the gate closes. `document.scrollingElement` is `<html>`, not
+   `<body>`, so `overflow: hidden` has to land there to actually block it. */
 body.gating {
+  overflow: hidden;
+}
+
+html:has(body.gating) {
   overflow: hidden;
 }
 
@@ -559,6 +671,19 @@ body.gating .bootIn {
   color: var(--soft);
 }
 
+.poster-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poster-label-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--acc);
+}
+
 .poster-aside {
   margin: 22px 0 0;
   font-weight: 700;
@@ -579,10 +704,8 @@ mark {
 }
 
 body.print mark {
-  background: none;
-  color: var(--ink);
-  text-decoration: underline 0.12em;
-  text-underline-offset: 0.08em;
+  padding: 0.1em 0.25em;
+  transform: none;
 }
 
 .poster-btns {
@@ -611,6 +734,12 @@ body.print mark {
 .poster-btn.is-solid {
   background: var(--ink);
   color: var(--bg);
+}
+
+.poster-btn-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .mode-wipe {
@@ -795,6 +924,29 @@ body.pm .hero-variant-engineer {
   padding: 20px 20px 0 0;
 }
 
+/* Quest theme: an 8-bit health bar under each stat, purely decorative. */
+body.print .hero-stats div::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin: 12px 0 4px;
+  background: linear-gradient(
+    90deg,
+    #3bb273 var(--hp, 88%),
+    rgba(29, 27, 58, 0.15) var(--hp, 88%)
+  );
+  box-shadow:
+    0 -3px 0 var(--ink),
+    0 3px 0 var(--ink),
+    -3px 0 0 var(--ink),
+    3px 0 0 var(--ink);
+}
+
+body.print .hero-stats div:nth-child(2)::after,
+body.print .hero-stats div:nth-child(5)::after {
+  --hp: 72%;
+}
+
 .hero-stats b {
   display: block;
   font-family: var(--font-display);
@@ -895,15 +1047,23 @@ body.pm .hero-variant-engineer {
 
 /* ---------- work ---------- */
 
+.work-carousel {
+  margin-top: 40px;
+}
+
 .work-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 18px;
-  margin-top: 40px;
   perspective: 1000px;
 }
 
+.work-controls {
+  display: none;
+}
+
 .work-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ink);
@@ -968,6 +1128,25 @@ body.pm .hero-variant-engineer {
   align-self: flex-start;
   min-height: 44px;
   font-weight: 700;
+}
+
+.work-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.work-count {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--soft);
 }
 
 .toolset {
@@ -1074,6 +1253,27 @@ body.js .xp-panel {
   color: var(--soft);
 }
 
+/* Engineer/PM bullets carry the same glyph as the header switch, so the
+   lens stays legible even if someone only skims the icons. */
+.xp-points {
+  padding-left: 0;
+  list-style: none;
+}
+
+.xp-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.xp-point-icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.3em;
+  color: var(--acc);
+}
+
 .cv-row {
   display: flex;
   flex-wrap: wrap;
@@ -1129,7 +1329,7 @@ body.js .xp-panel {
 }
 
 body.print .photo img {
-  filter: grayscale(1) contrast(1.1);
+  filter: contrast(1.1) saturate(1.2);
 }
 
 .photo figcaption {
@@ -1148,6 +1348,12 @@ body.print .photo img {
 .poster-footer {
   border-top: 3px solid var(--ink);
   padding-block: clamp(32px, 5vw, 64px) 36px;
+}
+
+/* Room for the fixed quest dialogue box to sit without covering the
+   footer's own links — sized to the box's own height, not a flat guess. */
+body.print .poster-footer {
+  padding-bottom: 100px;
 }
 
 .footer-mark {
@@ -1209,8 +1415,10 @@ body.print .photo img {
 }
 
 .poster-hint {
-  font-weight: 500;
-  color: var(--soft);
+  margin: 14px 0 0;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--acc);
 }
 
 .footer-change-view {
@@ -1228,4 +1436,97 @@ body.print .photo img {
 
 .footer-change-view:hover {
   color: var(--acc);
+}
+
+/* ---------- quest theme: dialogue box + start screen ---------- */
+
+.quest-dialog {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 30;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 32px));
+  padding: 18px 54px 18px 20px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.9;
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink),
+    0 10px 0 var(--line);
+}
+
+.quest-dialog-arrow {
+  position: absolute;
+  right: 56px;
+  bottom: 12px;
+}
+
+.quest-dialog-next {
+  all: unset;
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+
+.quest-dialog-next:focus-visible {
+  outline: 3px solid var(--acc);
+}
+
+@media (max-width: 600px) {
+  .quest-dialog {
+    padding: 14px 48px 14px 14px;
+    font-size: 10px;
+  }
+}
+
+/* The screen is `position: fixed`, so it never moves — but without this,
+   the real page underneath could still be scrolled by wheel/trackpad while
+   covered, landing wherever that was once the screen closes. Same pattern
+   as `body.gating` for the mode gate, including the `<html>` rule, since
+   `document.scrollingElement` is `<html>`, not `<body>`. */
+body.quest-starting {
+  overflow: hidden;
+}
+
+html:has(body.quest-starting) {
+  overflow: hidden;
+}
+
+/* Shown before `body.print` is applied (see QuestStartScreen), so it can't
+   rely on the theme tokens — the quest palette is hardcoded here instead. */
+.quest-start {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #1d1b3a;
+  color: #f7efd8;
+  text-align: center;
+  font-family: var(--font-press-start), monospace;
+  font-size: clamp(14px, 2.4vw, 22px);
+  line-height: 2;
+  cursor: pointer;
+}
+
+.quest-start b {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(22px, 5vw, 48px);
+  color: #e8483b;
+  margin-bottom: 24px;
 }

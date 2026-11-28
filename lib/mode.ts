@@ -14,7 +14,14 @@ export const modeBackground: Record<Mode, string> = {
   pm: "#f3efe6",
 };
 
-export const printBackground = "#fbfaf7";
+export const printBackground = "#f7efd8";
 
 /** Copy that changes with the engineer/PM switch. */
 export type ModeCopy = Readonly<Record<Mode, string>>;
+
+/**
+ * Dispatched by the wordmark when three taps would activate the hidden
+ * quest theme; `QuestStartScreen` listens for it and commits the theme
+ * itself once its "press start" screen is dismissed.
+ */
+export const REQUEST_QUEST_START_EVENT = "request-quest-start";
