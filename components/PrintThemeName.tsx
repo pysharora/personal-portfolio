@@ -2,10 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { useMode } from "@/context/ModeContext";
+import { REQUEST_QUEST_START_EVENT } from "@/lib/mode";
 
 const TAP_WINDOW = 700;
 
-/** The wordmark. Three taps in a row reveal the hidden print theme. */
+/**
+ * The wordmark. Three taps in a row reveal the hidden quest theme: leaving
+ * it is instant, but entering it first asks `QuestStartScreen` to show its
+ * "press start" screen, which commits the theme once dismissed.
+ */
 const PrintThemeName = () => {
   const { isPrint, togglePrint } = useMode();
   const tapsRef = useRef(0);
@@ -28,7 +33,11 @@ const PrintThemeName = () => {
 
     if (tapsRef.current >= 3) {
       tapsRef.current = 0;
-      togglePrint();
+      if (isPrint) {
+        togglePrint();
+      } else {
+        window.dispatchEvent(new Event(REQUEST_QUEST_START_EVENT));
+      }
     }
   };
 

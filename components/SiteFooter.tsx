@@ -16,6 +16,18 @@ const SiteFooter = () => {
           Piyush Arora<span aria-hidden="true">.</span>
         </p>
 
+        <p className="poster-hint">
+          <span data-only="normal">
+            <span aria-hidden="true">{"✦ "}</span>
+            There&apos;s a secret third theme. Tap my name (up top) three times
+            to unlock it.
+          </span>
+          <span data-only="secret">
+            <span aria-hidden="true">{"🏆 "}</span>
+            Quest mode unlocked. Tap my name three times to leave.
+          </span>
+        </p>
+
         <div className="footer-columns">
           <nav className="footer-column" aria-label="Elsewhere">
             <p className="footer-label">Elsewhere</p>
@@ -49,9 +61,6 @@ const SiteFooter = () => {
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Piyush Arora</span>
           <ChangeViewButton />
-          <span className="poster-hint">
-            There&apos;s a third theme. Tap my name three times.
-          </span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { engineerCvHref, pmCvHref } from "@/data/contact";
 import { experience } from "@/data/portfolio";
 import { ExperienceItem } from "./ExperienceItem";
+import { EngineerIcon, PmIcon } from "./ui/Icons";
 
 const Experience = () => {
   return (
@@ -14,7 +15,10 @@ const Experience = () => {
           className="poster-display poster-heading reveal"
           id="experience-title"
         >
-          Experience.
+          <span data-only="normal">Experience.</span>
+          <span data-only="secret">
+            Quest <mark>log.</mark>
+          </span>
         </h2>
 
         <div className="xp">
@@ -34,14 +38,23 @@ const Experience = () => {
                 </ul>
               ) : (
                 <>
-                  <ul data-only="eng">
+                  <ul className="xp-points" data-only="eng">
                     {entry.points.engineer.map((point) => (
-                      <li key={point}>{point}</li>
+                      <li key={point}>
+                        <EngineerIcon
+                          className="xp-point-icon"
+                          aria-hidden="true"
+                        />
+                        {point}
+                      </li>
                     ))}
                   </ul>
-                  <ul data-only="pm">
+                  <ul className="xp-points" data-only="pm">
                     {entry.points.pm.map((point) => (
-                      <li key={point}>{point}</li>
+                      <li key={point}>
+                        <PmIcon className="xp-point-icon" aria-hidden="true" />
+                        {point}
+                      </li>
                     ))}
                   </ul>
                 </>
@@ -57,6 +70,7 @@ const Experience = () => {
             href={engineerCvHref}
             download
           >
+            <EngineerIcon className="poster-btn-icon" aria-hidden="true" />
             Download Engineer CV
           </a>
           <a
@@ -65,6 +79,7 @@ const Experience = () => {
             href={pmCvHref}
             download
           >
+            <PmIcon className="poster-btn-icon" aria-hidden="true" />
             Download PM CV
           </a>
           <span className="cv-note">The CV follows the switch.</span>

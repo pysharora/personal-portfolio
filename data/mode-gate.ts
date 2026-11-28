@@ -51,12 +51,13 @@ export const modeGateHalves = {
   engineer: {
     kicker: "Show me the",
     word: "Engineer",
+    expand: "Full Stack",
     peek: [
       "React, Next.js, Node, Postgres",
       "What I built for 40+ enterprise clients",
       "Engineer CV",
     ],
-    srLabel: "Enter as Engineer: code, systems, what I shipped.",
+    srLabel: "Enter as Engineer (Full Stack): code, systems, what I shipped.",
     key: "E",
   },
   pm: {

@@ -26,16 +26,17 @@
     scroll-snap-align: start;
   }
 
+  /* Arrows and the live count make it visible there is more than one card,
+     instead of relying on the trailing sliver of the next one. */
+  .work-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
   .quote-card {
     flex: 0 0 82%;
-  }
-
-  .contact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .photo {
-    justify-self: start;
   }
 }
 
@@ -133,6 +134,15 @@
 
   .work-card {
     flex: 0 0 86%;
+  }
+
+  /* The two-column grid stays readable on tablets; only phones need to stack. */
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    justify-self: start;
   }
 
   .xp-item button {

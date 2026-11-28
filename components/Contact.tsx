@@ -14,7 +14,12 @@ const Contact = () => {
             className="poster-display contact-title reveal"
             id="contact-title"
           >
-            Got an idea, or a role <mark>in mind?</mark>
+            <span data-only="normal">
+              Got an idea, or a role <mark>in mind?</mark>
+            </span>
+            <span data-only="secret">
+              Ready for the next <mark>quest?</mark>
+            </span>
           </h2>
 
           <p className="contact-lead reveal">
@@ -53,7 +58,10 @@ const Contact = () => {
             height={1000}
             sizes="(max-width: 800px) 86vw, 380px"
           />
-          <figcaption>That&apos;s me. Hi.</figcaption>
+          <figcaption>
+            <span data-only="normal">That&apos;s me. Hi.</span>
+            <span data-only="secret">Player 1: Piyush</span>
+          </figcaption>
         </figure>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { heroEyebrow, heroIntro, heroStats } from "@/data/hero";
 import type { Mode } from "@/lib/mode";
 import { CountUp } from "./CountUp";
 import { HeroHeadline } from "./HeroHeadline";
+import { EngineerIcon, PmIcon } from "./ui/Icons";
 
 const modeAttribute: Record<Mode, "eng" | "pm"> = {
   engineer: "eng",
@@ -15,8 +16,14 @@ const Hero = () => {
   return (
     <section className="poster-wrap hero" aria-labelledby="hero-title">
       <p className="poster-label">
-        <span data-only="eng">{heroEyebrow.engineer}</span>
-        <span data-only="pm">{heroEyebrow.pm}</span>
+        <span className="poster-label-group" data-only="eng">
+          <EngineerIcon className="poster-label-icon" aria-hidden="true" />
+          {heroEyebrow.engineer}
+        </span>
+        <span className="poster-label-group" data-only="pm">
+          <PmIcon className="poster-label-icon" aria-hidden="true" />
+          {heroEyebrow.pm}
+        </span>
       </p>
 
       <HeroHeadline />

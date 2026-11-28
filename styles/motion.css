@@ -57,6 +57,16 @@ body.js .reveal.is-revealed {
   box-shadow: 3px 3px 0 var(--acc);
 }
 
+body.print .poster-btn:hover {
+  transform: translate(0, -4px);
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink),
+    0 8px 0 var(--acc);
+}
+
 .poster-nav a,
 .mode-switch button {
   transition: color 0.3s;
@@ -81,6 +91,30 @@ body.js .reveal.is-revealed {
 .quote-arrow:hover {
   background: var(--ink);
   color: var(--bg);
+}
+
+.work-arrow {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.work-arrow:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@keyframes quest-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quest-dialog-arrow,
+  .quest-start-blink {
+    animation: quest-blink 1s steps(1) infinite;
+  }
 }
 
 .xp-year,

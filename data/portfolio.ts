@@ -96,9 +96,9 @@ export const experience: readonly ExperienceEntry[] = [
         "Built drag-and-drop interfaces and server-rendered pages in Next.js.",
       ],
       pm: [
-        "Help plan the roadmap with internal stakeholders.",
+        "Plan the roadmap with internal stakeholders and turn it into sprints.",
         "Run sprint planning in Jira and track delivery on Kanban.",
-        "Lead features end to end and mentor developers.",
+        "Own features end to end and mentor developers.",
         "Keep specs and decisions documented in Confluence.",
       ],
     },
