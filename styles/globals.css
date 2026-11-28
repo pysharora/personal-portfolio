@@ -495,10 +495,13 @@ body.gating .bootIn {
 
 .foot button {
   all: unset;
-  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 2px solid currentColor;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 700;
 }
 
 .foot button:focus-visible {
